@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《第五人格》國際亞服繁中互動圖鑑｜歐利蒂絲莊園戰術百科</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --bg-card: #181c26;
+      --bg-elev: #202635;
+      --border: #2e364a;
+      --gold: #d4af6a;
+      --gold-dim: #9c7e45;
+      --crimson: #b84444;
+      --teal: #3ea89e;
+      --text: #ece7dc;
+      --muted: #9aa3b5;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1b2030 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(15, 17, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+    .brand small {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 0.78rem;
+    }
+    .search-wrap {
+      flex: 1;
+      min-width: 240px;
+      max-width: 460px;
+      position: relative;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .search-wrap input:focus { border-color: var(--gold); }
+    nav.tabs {
+      max-width: 1280px;
+      margin: 14px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--gold-dim); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #2b2418, #1f1b15);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    main {
+      max-width: 1280px;
+      margin: 18px auto 48px;
+      padding: 0 20px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .pill.active { background: var(--gold); color: #16130e; border-color: var(--gold); font-weight: 700; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .card-title { font-weight: 700; font-size: 1rem; color: var(--text); margin-bottom: 4px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      margin-right: 4px;
+    }
+    .badge.hunter { color: #f08080; border-color: #5c2b2b; }
+    .badge.survivor { color: #7cd8ce; border-color: #26544f; }
+    .card-sub { color: var(--muted); font-size: 0.82rem; margin-top: 6px; line-height: 1.4; }
+
+    /* Detail box */
+    .detail-box {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .detail-body {
+      white-space: pre-wrap;
+      line-height: 1.7;
+      font-size: 0.94rem;
+      color: #e2ddd2;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+
+    /* Interactive Map Viewer */
+    .map-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 860px) { .map-layout { grid-template-columns: 1fr; } }
+    .map-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 680px;
+      overflow-y: auto;
+    }
+    .map-item {
+      padding: 10px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .map-item.active { border-color: var(--gold); background: var(--bg-elev); }
+    .map-stage-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .btn:hover { border-color: var(--gold); color: var(--gold); }
+    .btn.active { background: var(--gold); color: #16130e; border-color: var(--gold); font-weight: 700; }
+    .map-viewport {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      overflow: hidden;
+      background: #0a0c10;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: grab;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .map-viewport:active { cursor: grabbing; }
+    .map-viewport img {
+      max-width: 100%;
+      max-height: 100%;
+      user-select: none;
+      -webkit-user-drag: none;
+      transform-origin: center center;
+      transition: transform 0.04s linear;
+    }
+    .map-tactics {
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--bg-elev);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    /* Relation Graph */
+    .rel-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 860px) { .rel-layout { grid-template-columns: 1fr; } }
+    svg.rel-svg {
+      width: 100%;
+      height: 460px;
+      background: #0b0e14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .rel-edge { stroke: #4b5670; stroke-width: 2; transition: all 0.15s; }
+    .rel-edge.hi { stroke: var(--gold); stroke-width: 3.5; }
+    .rel-node circle { fill: #252c3f; stroke: var(--gold-dim); stroke-width: 2; cursor: pointer; }
+    .rel-node.hi circle { fill: #4a3a1e; stroke: var(--gold); stroke-width: 3; }
+    .rel-node text { fill: var(--text); font-size: 12px; pointer-events: none; text-anchor: middle; }
+    .edge-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .edge-item { padding: 8px 10px; background: var(--bg-elev); border-radius: 8px; font-size: 0.88rem; }
+    .edge-item.hi { border: 1px solid var(--gold); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        🕯️ 歐利蒂絲莊園圖鑑
+        <small id="statsLabel">載入中...</small>
+      </div>
+      <div class="search-wrap">
+        <input id="globalSearch" type="search" placeholder="搜尋角色、外號（猴頭／路易）、地圖、天賦、辭章..." />
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="char">🎭 角色圖鑑</button>
+    <button class="tab-btn" data-tab="map">🗺️ 互動地圖平面圖</button>
+    <button class="tab-btn" data-tab="rel">🕸️ 人物關係圖譜</button>
+    <button class="tab-btn" data-tab="talent">✨ 天賦與加頁手記</button>
+  </nav>
+
+  <main>
+    <!-- Tab 1: Characters -->
+    <section id="panel-char" class="panel active">
+      <div id="charDetail" class="detail-box" style="display:none;"></div>
+      <div class="pill-row" id="charFilters">
+        <button class="pill active" data-faction="all">全部角色</button>
+        <button class="pill" data-faction="求生者">求生者</button>
+        <button class="pill" data-faction="監管者">監管者</button>
+        <button class="pill" data-faction="系統規則">賽季與規則</button>
+      </div>
+      <div id="charGrid" class="grid"></div>
+    </section>
+
+    <!-- Tab 2: Interactive Maps -->
+    <section id="panel-map" class="panel">
+      <div class="map-layout">
+        <div class="map-sidebar" id="mapList"></div>
+        <div class="map-stage-wrap">
+          <div class="map-toolbar">
+            <div>
+              <strong id="mapTitle" style="color:var(--gold);font-size:1.05rem;">請選擇地圖</strong>
+              <span id="mapCat" class="badge" style="margin-left:8px;"></span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button class="btn active" data-layer="layout">🗺️ 平面總覽</button>
+              <button class="btn" data-layer="cipher">⚡ 密碼機點位</button>
+              <button class="btn" data-layer="dungeon">🕳️ 地窖位置</button>
+              <button class="btn" id="zoomInBtn">＋ 放大</button>
+              <button class="btn" id="zoomOutBtn">－ 縮小</button>
+              <button class="btn" id="zoomResetBtn">⟲ 重設</button>
+            </div>
+          </div>
+          <div class="map-viewport" id="mapViewport">
+            <img id="mapImg" alt="地圖平面圖" style="display:none;" />
+            <div id="mapFallback" style="color:var(--muted);padding:20px;text-align:center;">此圖層尚無對應圖檔，請切換其他圖層</div>
+          </div>
+          <div class="map-tactics" id="mapTactics"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Relations -->
+    <section id="panel-rel" class="panel">
+      <div class="rel-layout">
+        <div class="map-sidebar" id="relGroupList"></div>
+        <div class="map-stage-wrap">
+          <div class="detail-header">
+            <strong id="relTitle" style="color:var(--gold);font-size:1.05rem;">莊園實驗分組</strong>
+            <small style="color:var(--muted);">點擊節點可高亮該角色關聯</small>
+          </div>
+          <p id="relSummary" style="margin-top:0;color:#d6d0c4;font-size:0.9rem;"></p>
+          <svg id="relSvg" class="rel-svg" viewBox="0 0 640 460"></svg>
+          <div id="relEdgeList" class="edge-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Talents & Extra Page Notes -->
+    <section id="panel-talent" class="panel">
+      <div class="detail-box">
+        <div class="detail-header">
+          <strong style="color:var(--gold);">⚡ 120 點主流天賦配點速查</strong>
+        </div>
+        <div id="metaBuildsGrid" class="grid"></div>
+      </div>
+      <div class="detail-box">
+        <div class="detail-header">
+          <strong style="color:var(--gold);">📖 2026 新玩法：加頁手記（第五摸金）</strong>
+        </div>
+        <div id="extraPageDetail" style="display:none;margin-bottom:12px;" class="detail-body"></div>
+        <div id="extraPageGrid" class="grid"></div>
+      </div>
+      <div class="detail-box">
+        <div class="detail-header">
+          <strong style="color:var(--gold);">🌿 全人格脈絡節點（120 點天賦樹）</strong>
+          <div style="display:flex;gap:6px;">
+            <button class="pill active" data-tf="all">全部</button>
+            <button class="pill" data-tf="求生者">求生者</button>
+            <button class="pill" data-tf="監管者">監管者</button>
+          </div>
+        </div>
+        <div id="talentGrid" class="grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    《第五人格》國際亞服繁中互動圖鑑（24/7 GitHub Pages 純靜態託管）｜更新時間：<span id="genTime">-</span>
+  </footer>
+
+  <script>
+    let ATLAS = { entries: [], maps: [], talents: [], meta_builds: [], relations: [] };
+    let state = {
+      tab: 'char',
+      charFaction: 'all',
+      charId: '',
+      charMode: 'skills',
+      mapId: '',
+      mapLayer: 'layout',
+      relGroup: '',
+      relNode: '',
+      talentFaction: 'all',
+      search: ''
+    };
+    let zoom = 1, panX = 0, panY = 0, dragging = false, dragStartX = 0, dragStartY = 0;
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function updateUrl() {
+      const p = new URLSearchParams();
+      p.set('tab', state.tab);
+      if (state.tab === 'char' && state.charId) p.set('id', state.charId);
+      if (state.tab === 'map' && state.mapId) p.set('id', state.mapId);
+      if (state.tab === 'rel' && state.relGroup) p.set('id', state.relGroup);
+      history.replaceState(null, '', '?' + p.toString());
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+      updateUrl();
+    }
+
+    function renderChars() {
+      const q = state.search.trim().toLowerCase();
+      const list = ATLAS.entries.filter(e => {
+        if (e.entry_key.startsWith('mode_extra_page_') || e.entry_key.startsWith('talent_')) return false;
+        if (state.charFaction !== 'all' && e.faction !== state.charFaction) return false;
+        if (!q) return true;
+        return (e.name_tw + ' ' + e.name_cn + ' ' + e.aliases + ' ' + e.item_name).toLowerCase().includes(q);
+      });
+      const grid = document.getElementById('charGrid');
+      grid.innerHTML = list.map(e => {
+        const cls = e.faction === '監管者' ? 'hunter' : (e.faction === '求生者' ? 'survivor' : '');
+        return `<div class="card" onclick="selectChar('${esc(e.entry_key)}')">
+          <div class="card-title">${esc(e.name_tw)}</div>
+          <div><span class="badge ${cls}">${esc(e.faction || '條目')}</span>${e.item_name ? `<span class="badge">${esc(e.item_name.slice(0,18))}</span>` : ''}</div>
+          <div class="card-sub">${esc((e.aliases || '').split(',').slice(0,5).join('、'))}</div>
+        </div>`;
+      }).join('') || '<div style="color:var(--muted);">查無符合的角色</div>';
+    }
+
+    function selectChar(entryKey, mode) {
+      const e = ATLAS.entries.find(x => x.entry_key === entryKey);
+      if (!e) return;
+      state.charId = entryKey;
+      if (mode) state.charMode = mode;
+      updateUrl();
+      const box = document.getElementById('charDetail');
+      box.style.display = 'block';
+      const baseName = e.name_tw.split('（')[0].trim();
+      const relGroups = ATLAS.relations.filter(g => (g.members || []).some(m => m.includes(baseName) || baseName.includes(m)));
+      const content = state.charMode === 'lore'
+        ? (e.lore_text || '（此條目尚無詳細背景故事或推演紀錄）')
+        : (e.summary || '（無技能摘要）');
+      box.innerHTML = `
+        <div class="detail-header">
+          <div>
+            <strong style="color:var(--gold);font-size:1.15rem;">${esc(e.name_tw)}</strong>
+            <span class="badge">${esc(e.faction)}</span>
+            ${e.item_name ? `<span class="badge">手持物：${esc(e.item_name)}</span>` : ''}
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button class="btn ${state.charMode==='skills'?'active':''}" onclick="selectChar('${esc(entryKey)}','skills')">⚔️ 技能數值</button>
+            <button class="btn ${state.charMode==='lore'?'active':''}" onclick="selectChar('${esc(entryKey)}','lore')">📖 背景與推演</button>
+            ${relGroups.length ? `<button class="btn" onclick="jumpToRel('${esc(relGroups[0].group_key)}','${esc(baseName)}')">🕸️ ${esc(relGroups[0].group_name.split('（')[0])}</button>` : ''}
+            <button class="btn" onclick="document.getElementById('charDetail').style.display='none'">✕ 關閉</button>
+          </div>
+        </div>
+        <div style="font-size:0.84rem;color:var(--muted);margin-bottom:8px;">外號／別名：${esc(e.aliases)}</div>
+        <div class="detail-body">${esc(content)}</div>
+      `;
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function applyTransform() {
+      const img = document.getElementById('mapImg');
+      img.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+    }
+    function resetZoom() { zoom = 1; panX = 0; panY = 0; applyTransform(); }
+
+    function renderMaps() {
+      const q = state.search.trim().toLowerCase();
+      const list = ATLAS.maps.filter(m => !q || (m.name_tw + ' ' + m.aliases + ' ' + m.category).toLowerCase().includes(q));
+      const el = document.getElementById('mapList');
+      el.innerHTML = list.map(m => `
+        <div class="map-item ${m.map_key === state.mapId ? 'active' : ''}" onclick="selectMap('${esc(m.map_key)}')">
+          <div style="font-weight:700;">${esc(m.name_tw)}</div>
+          <div style="font-size:0.78rem;color:var(--muted);">${esc(m.category)}</div>
+        </div>
+      `).join('');
+      if (!state.mapId && list.length) selectMap(list[0].map_key);
+    }
+
+    function selectMap(mapKey, layer) {
+      const m = ATLAS.maps.find(x => x.map_key === mapKey);
+      if (!m) return;
+      state.mapId = mapKey;
+      if (layer) state.mapLayer = layer;
+      updateUrl();
+      document.querySelectorAll('#mapList .map-item').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('onclick').includes(`'${mapKey}'`));
+      });
+      document.getElementById('mapTitle').textContent = m.name_tw;
+      document.getElementById('mapCat').textContent = m.category;
+      document.getElementById('mapTactics').textContent = m.summary;
+      document.querySelectorAll('[data-layer]').forEach(b => b.classList.toggle('active', b.dataset.layer === state.mapLayer));
+
+      const urlMap = { layout: m.layout_url, cipher: m.cipher_url, dungeon: m.dungeon_url };
+      const chosenUrl = urlMap[state.mapLayer] || m.layout_url || '';
+      const img = document.getElementById('mapImg');
+      const fb = document.getElementById('mapFallback');
+      resetZoom();
+      if (chosenUrl) {
+        // 優先使用相對路徑（同站 GitHub Pages 載入最快），回退完整 URL
+        const relPath = chosenUrl.includes('/assets/maps/') ? ('assets/maps/' + chosenUrl.split('/assets/maps/')[1]) : chosenUrl;
+        img.src = relPath;
+        img.style.display = 'block';
+        fb.style.display = 'none';
+      } else {
+        img.style.display = 'none';
+        fb.style.display = 'block';
+      }
+    }
+
+    function renderRelations() {
+      const el = document.getElementById('relGroupList');
+      el.innerHTML = ATLAS.relations.map(g => `
+        <div class="map-item ${g.group_key === state.relGroup ? 'active' : ''}" onclick="selectRelGroup('${esc(g.group_key)}')">
+          <div style="font-weight:700;">${esc(g.group_name)}</div>
+          <div style="font-size:0.78rem;color:var(--muted);">${esc((g.members || []).join('、'))}</div>
+        </div>
+      `).join('');
+      if (!state.relGroup && ATLAS.relations.length) selectRelGroup(ATLAS.relations[0].group_key);
+    }
+
+    function selectRelGroup(groupKey, focusNode) {
+      const g = ATLAS.relations.find(x => x.group_key === groupKey);
+      if (!g) return;
+      state.relGroup = groupKey;
+      state.relNode = focusNode || '';
+      updateUrl();
+      document.querySelectorAll('#relGroupList .map-item').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('onclick').includes(`'${groupKey}'`));
+      });
+      document.getElementById('relTitle').textContent = g.group_name;
+      document.getElementById('relSummary').textContent = g.summary;
+
+      const members = Array.from(new Set([
+        ...(g.members || []),
+        ...(g.edges || []).flatMap(e => [e.from, e.to])
+      ]));
+      const cx = 320, cy = 230, r = Math.min(165, 95 + members.length * 10);
+      const pos = {};
+      members.forEach((m, i) => {
+        const ang = (Math.PI * 2 * i) / Math.max(1, members.length) - Math.PI / 2;
+        pos[m] = { x: cx + r * Math.cos(ang), y: cy + r * Math.sin(ang) };
+      });
+
+      const edgesHtml = (g.edges || []).map(e => {
+        const p1 = pos[e.from], p2 = pos[e.to];
+        if (!p1 || !p2) return '';
+        const hi = state.relNode && (e.from === state.relNode || e.to === state.relNode);
+        return `<line class="rel-edge ${hi ? 'hi' : ''}" x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" />`;
+      }).join('');
+
+      const nodesHtml = members.map(m => {
+        const p = pos[m];
+        const hi = state.relNode === m || (g.edges || []).some(e => state.relNode && ((e.from === state.relNode && e.to === m) || (e.to === state.relNode && e.from === m)));
+        return `<g class="rel-node ${hi ? 'hi' : ''}" onclick="selectRelGroup('${esc(groupKey)}','${esc(m)}')">
+          <circle cx="${p.x}" cy="${p.y}" r="32"></circle>
+          <text x="${p.x}" y="${p.y + 4}">${esc(m.slice(0,6))}</text>
+        </g>`;
+      }).join('');
+
+      document.getElementById('relSvg').innerHTML = edgesHtml + nodesHtml;
+      document.getElementById('relEdgeList').innerHTML = (g.edges || []).map(e => {
+        const hi = state.relNode && (e.from === state.relNode || e.to === state.relNode);
+        return `<div class="edge-item ${hi ? 'hi' : ''}"><strong>${esc(e.from)}</strong> ↔ <strong>${esc(e.to)}</strong>：${esc(e.relation)}</div>`;
+      }).join('');
+    }
+
+    function jumpToRel(groupKey, charName) {
+      switchTab('rel');
+      selectRelGroup(groupKey, charName);
+    }
+
+    function renderTalentsAndExtra() {
+      document.getElementById('metaBuildsGrid').innerHTML = (ATLAS.meta_builds || []).map(b => `
+        <div class="card" style="cursor:default;">
+          <div class="card-title">${esc(b.name)}</div>
+          <div><span class="badge ${b.faction==='監管者'?'hunter':'survivor'}">${esc(b.faction)}</span></div>
+          <div class="card-sub" style="color:var(--gold);margin-top:6px;">${esc(b.nodes)}</div>
+          <div class="card-sub">${esc(b.desc)}</div>
+        </div>
+      `).join('');
+
+      const epEntries = ATLAS.entries.filter(e => e.entry_key.startsWith('mode_extra_page_'));
+      document.getElementById('extraPageGrid').innerHTML = epEntries.map(e => `
+        <div class="card" onclick="showExtraPage('${esc(e.entry_key)}')">
+          <div class="card-title">${esc(e.name_tw)}</div>
+          <div class="card-sub">${esc((e.item_name || '').slice(0,40))}</div>
+        </div>
+      `).join('');
+
+      const q = state.search.trim().toLowerCase();
+      const tList = (ATLAS.talents || []).filter(t => {
+        if (state.talentFaction !== 'all' && t.faction !== state.talentFaction) return false;
+        if (!q) return true;
+        return (t.name_tw + ' ' + t.effect).toLowerCase().includes(q);
+      });
+      document.getElementById('talentGrid').innerHTML = tList.map(t => `
+        <div class="card" style="cursor:default;">
+          <div class="card-title">${esc(t.name_tw)}</div>
+          <div><span class="badge ${t.faction==='監管者'?'hunter':'survivor'}">${esc(t.faction)}</span><span class="badge">前置 ${esc(t.prereq_points)} 點</span></div>
+          <div class="card-sub">${esc(t.effect)}</div>
+        </div>
+      `).join('') || '<div style="color:var(--muted);">查無符合的天賦節點</div>';
+    }
+
+    function showExtraPage(key) {
+      const e = ATLAS.entries.find(x => x.entry_key === key);
+      if (!e) return;
+      const box = document.getElementById('extraPageDetail');
+      box.style.display = 'block';
+      box.innerHTML = `<strong style="color:var(--gold);">${esc(e.name_tw)}</strong>\n${esc(e.summary)}`;
+    }
+
+    async function init() {
+      // Tab listeners
+      document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.querySelectorAll('#charFilters .pill').forEach(p => p.addEventListener('click', () => {
+        state.charFaction = p.dataset.faction;
+        document.querySelectorAll('#charFilters .pill').forEach(x => x.classList.toggle('active', x === p));
+        renderChars();
+      }));
+      document.querySelectorAll('[data-tf]').forEach(p => p.addEventListener('click', () => {
+        state.talentFaction = p.dataset.tf;
+        document.querySelectorAll('[data-tf]').forEach(x => x.classList.toggle('active', x === p));
+        renderTalentsAndExtra();
+      }));
+      document.querySelectorAll('[data-layer]').forEach(b => b.addEventListener('click', () => selectMap(state.mapId, b.dataset.layer)));
+      document.getElementById('zoomInBtn').addEventListener('click', () => { zoom = Math.min(4, zoom + 0.3); applyTransform(); });
+      document.getElementById('zoomOutBtn').addEventListener('click', () => { zoom = Math.max(0.6, zoom - 0.3); applyTransform(); });
+      document.getElementById('zoomResetBtn').addEventListener('click', resetZoom);
+
+      // Mouse wheel & drag pan on map viewport
+      const vp = document.getElementById('mapViewport');
+      vp.addEventListener('wheel', e => {
+        e.preventDefault();
+        zoom = Math.max(0.6, Math.min(4.5, zoom + (e.deltaY < 0 ? 0.18 : -0.18)));
+        applyTransform();
+      }, { passive: false });
+      vp.addEventListener('pointerdown', e => {
+        dragging = true;
+        dragStartX = e.clientX - panX;
+        dragStartY = e.clientY - panY;
+        vp.setPointerCapture(e.pointerId);
+      });
+      vp.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        panX = e.clientX - dragStartX;
+        panY = e.clientY - dragStartY;
+        applyTransform();
+      });
+      vp.addEventListener('pointerup', () => { dragging = false; });
+
+      document.getElementById('globalSearch').addEventListener('input', e => {
+        state.search = e.target.value;
+        renderChars();
+        renderMaps();
+        renderTalentsAndExtra();
+      });
+
+      try {
+        const resp = await fetch('atlas_data.json');
+        ATLAS = await resp.json();
+      } catch (err) {
+        document.getElementById('statsLabel').textContent = '資料載入失敗，請稍後重試';
+        return;
+      }
+
+      document.getElementById('statsLabel').textContent =
+        `條目 ${ATLAS.entries.length}｜地圖 ${ATLAS.maps.length}｜天賦 ${ATLAS.talents.length}｜實驗組 ${ATLAS.relations.length}`;
+      document.getElementById('genTime').textContent = ATLAS.generated_at || '-';
+
+      renderChars();
+      renderMaps();
+      renderRelations();
+      renderTalentsAndExtra();
+
+      // URL deep-link restoration
+      const params = new URLSearchParams(location.search);
+      const tab = params.get('tab');
+      const id = params.get('id');
+      if (tab && ['char', 'map', 'rel', 'talent'].includes(tab)) switchTab(tab);
+      if (tab === 'map' && id) selectMap(id);
+      else if (tab === 'char' && id) {
+        const hit = ATLAS.entries.find(e => e.entry_key === id || e.name_tw.includes(id));
+        if (hit) selectChar(hit.entry_key);
+      } else if (tab === 'rel' && id) selectRelGroup(id);
+      else if (tab === 'talent' && id && id.startsWith('mode_extra_page_')) showExtraPage(id);
+    }
+
+    init();
+  </script>
+</body>
+</html>
