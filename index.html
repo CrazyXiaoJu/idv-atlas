@@ -6,37 +6,42 @@
   <title>《第五人格》國際亞服繁中互動圖鑑｜歐利蒂絲莊園戰術百科</title>
   <style>
     :root {
-      --bg: #0f1117;
-      --bg-card: #181c26;
-      --bg-elev: #202635;
-      --border: #2e364a;
-      --gold: #d4af6a;
+      --bg: #0e1017;
+      --bg-card: #161b26;
+      --bg-elev: #1e2534;
+      --bg-parchment: #1e1b16;
+      --border: #2c3549;
+      --gold: #d9b46c;
       --gold-dim: #9c7e45;
-      --crimson: #b84444;
-      --teal: #3ea89e;
-      --text: #ece7dc;
-      --muted: #9aa3b5;
-      --radius: 12px;
+      --crimson: #c94c5a;
+      --purple: #9b6ee6;
+      --teal: #45b8ac;
+      --green: #45b877;
+      --orange: #e08a3c;
+      --text: #efeae0;
+      --muted: #98a2b6;
+      --radius: 14px;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #1b2030 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top, #1b2133 0%, var(--bg) 52%);
       color: var(--text);
       min-height: 100vh;
+      line-height: 1.65;
     }
     header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(15, 17, 23, 0.92);
-      backdrop-filter: blur(10px);
+      z-index: 40;
+      background: rgba(14, 16, 23, 0.92);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 14px 20px;
     }
     .header-inner {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -49,34 +54,26 @@
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       color: var(--gold);
       letter-spacing: 0.04em;
     }
-    .brand small {
-      color: var(--muted);
-      font-weight: 400;
-      font-size: 0.78rem;
-    }
-    .search-wrap {
-      flex: 1;
-      min-width: 240px;
-      max-width: 460px;
-      position: relative;
-    }
+    .brand small { color: var(--muted); font-weight: 400; font-size: 0.78rem; }
+    .search-wrap { flex: 1; min-width: 240px; max-width: 480px; }
     .search-wrap input {
       width: 100%;
-      padding: 9px 14px;
+      padding: 10px 16px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       outline: none;
     }
-    .search-wrap input:focus { border-color: var(--gold); }
+    .search-wrap input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(217,180,108,0.18); }
+
     nav.tabs {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 14px auto 0;
       padding: 0 20px;
       display: flex;
@@ -84,7 +81,7 @@
       gap: 8px;
     }
     .tab-btn {
-      padding: 9px 16px;
+      padding: 9px 18px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg-card);
@@ -96,142 +93,269 @@
     }
     .tab-btn:hover { color: var(--text); border-color: var(--gold-dim); }
     .tab-btn.active {
-      background: linear-gradient(135deg, #2b2418, #1f1b15);
+      background: linear-gradient(135deg, #2d2518, #1e1912);
       border-color: var(--gold);
       color: var(--gold);
     }
-    main {
-      max-width: 1280px;
-      margin: 18px auto 48px;
-      padding: 0 20px;
-    }
+
+    main { max-width: 1320px; margin: 18px auto 56px; padding: 0 20px; }
     .panel { display: none; }
     .panel.active { display: block; }
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .pill {
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--muted);
       cursor: pointer;
       font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.12s;
     }
-    .pill.active { background: var(--gold); color: #16130e; border-color: var(--gold); font-weight: 700; }
+    .pill:hover { border-color: var(--gold-dim); color: var(--text); }
+    .pill.active { background: var(--gold); color: #16120b; border-color: var(--gold); }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
     }
+    .grid-wide {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    /* Character list card with avatar */
+    .char-card {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .char-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #10131c;
+      border: 2px solid var(--gold-dim);
+    }
+    .avatar.hunter { border-color: var(--crimson); }
+    .avatar.survivor { border-color: var(--gold); }
+    .avatar-lg {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #10131c;
+      border: 2.5px solid var(--gold);
+    }
+    .avatar-lg.hunter { border-color: var(--crimson); }
+
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease;
+      padding: 16px;
+      transition: border-color 0.15s ease;
     }
-    .card:hover { transform: translateY(-2px); border-color: var(--gold); }
-    .card-title { font-weight: 700; font-size: 1rem; color: var(--text); margin-bottom: 4px; }
+    .card:hover { border-color: rgba(217, 180, 108, 0.45); }
+    .card-title { font-weight: 700; font-size: 1rem; color: var(--text); margin-bottom: 6px; }
+    .card-sub { color: var(--muted); font-size: 0.85rem; line-height: 1.65; }
+
     .badge {
       display: inline-block;
-      font-size: 0.72rem;
-      padding: 2px 8px;
+      font-size: 0.74rem;
+      padding: 2px 9px;
       border-radius: 999px;
       background: var(--bg-elev);
       color: var(--gold);
       border: 1px solid var(--border);
-      margin-right: 4px;
+      margin: 0 4px 4px 0;
+      font-weight: 600;
     }
-    .badge.hunter { color: #f08080; border-color: #5c2b2b; }
-    .badge.survivor { color: #7cd8ce; border-color: #26544f; }
-    .card-sub { color: var(--muted); font-size: 0.82rem; margin-top: 6px; line-height: 1.4; }
+    .badge.hunter { color: #f38893; border-color: #692c34; background: rgba(184, 68, 68, 0.14); }
+    .badge.survivor { color: #7ce2d7; border-color: #275e58; background: rgba(62, 168, 158, 0.14); }
+    .badge.d5 { color: #ff8a95; border-color: #8f2d38; background: rgba(201,76,90,0.2); }
+    .badge.d4 { color: #ffb36b; border-color: #8a4f1f; background: rgba(224,138,60,0.18); }
+    .badge.d3 { color: #f2d179; border-color: #7c6222; background: rgba(217,180,108,0.18); }
+    .badge.d1 { color: #7ee3a8; border-color: #256341; background: rgba(69,184,119,0.18); }
+    .badge.q-mythic { color: #ffe08a; border-color: #d9b46c; background: linear-gradient(135deg, rgba(217,180,108,0.28), rgba(155,110,230,0.25)); }
+    .badge.q-gold { color: #f7cf72; border-color: #9c7e45; background: rgba(217,180,108,0.18); }
+    .badge.q-purple { color: #cfa8ff; border-color: #6b49a8; background: rgba(155,110,230,0.2); }
+    .badge.q-blue { color: #8ec5ff; border-color: #2e5d96; background: rgba(64,134,214,0.18); }
 
-    /* Detail box */
+    .num-hi {
+      display: inline-block;
+      padding: 0 5px;
+      border-radius: 5px;
+      background: rgba(217, 180, 108, 0.16);
+      color: #f4d389;
+      font-weight: 700;
+    }
+
+    /* Character Detail Drawer */
     .detail-box {
       background: var(--bg-card);
       border: 1px solid var(--gold-dim);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 18px;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
     }
-    .detail-header {
+    .detail-hero {
       display: flex;
       flex-wrap: wrap;
+      gap: 16px;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
     }
-    .detail-body {
-      white-space: pre-wrap;
-      line-height: 1.7;
-      font-size: 0.94rem;
-      color: #e2ddd2;
-      max-height: 540px;
-      overflow-y: auto;
-    }
-
-    /* Interactive Map Viewer */
-    .map-layout {
+    .detail-hero-left { display: flex; gap: 14px; align-items: center; }
+    .skill-cards-grid {
       display: grid;
-      grid-template-columns: 270px 1fr;
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 14px;
     }
-    @media (max-width: 860px) { .map-layout { grid-template-columns: 1fr; } }
-    .map-sidebar {
+    .skill-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      line-height: 1.78;
+      font-size: 0.93rem;
+    }
+    .skill-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 6px;
+    }
+    .skill-card-head strong { color: var(--gold); font-size: 0.98rem; }
+
+    /* Lore Story + Vertical Timeline + Parchment Letters */
+    .story-card {
+      background: linear-gradient(180deg, #211d17 0%, #191612 100%);
+      border: 1px solid #57482f;
+      border-radius: 12px;
+      padding: 18px 20px;
+      line-height: 1.85;
+      font-size: 0.94rem;
+      color: #ede4d3;
+      margin-bottom: 18px;
+      white-space: pre-wrap;
+    }
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+      margin: 10px 0 18px;
+      border-left: 2px solid var(--gold-dim);
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      max-height: 680px;
-      overflow-y: auto;
+      gap: 12px;
     }
-    .map-item {
-      padding: 10px 12px;
-      background: var(--bg-card);
+    .tl-item {
+      position: relative;
+      background: var(--bg-elev);
       border: 1px solid var(--border);
       border-radius: 10px;
-      cursor: pointer;
+      padding: 12px 15px;
+      line-height: 1.72;
+      font-size: 0.91rem;
     }
-    .map-item.active { border-color: var(--gold); background: var(--bg-elev); }
-    .map-stage-wrap {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
+    .tl-dot {
+      position: absolute;
+      left: -35px;
+      top: 14px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid var(--bg-card);
+      box-shadow: 0 0 8px rgba(217, 180, 108, 0.6);
     }
-    .map-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
+    .letter-card {
+      background: var(--bg-parchment);
+      border: 1px solid #635133;
+      border-radius: 10px;
+      padding: 12px 16px;
       margin-bottom: 10px;
     }
+    .letter-card summary {
+      cursor: pointer;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.93rem;
+    }
+    .letter-card p { margin: 10px 0 0; line-height: 1.75; color: #e8decb; font-size: 0.9rem; }
+
+    /* Buttons */
     .btn {
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg-elev);
       color: var(--text);
       cursor: pointer;
       font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.12s;
     }
     .btn:hover { border-color: var(--gold); color: var(--gold); }
-    .btn.active { background: var(--gold); color: #16130e; border-color: var(--gold); font-weight: 700; }
+    .btn.active { background: var(--gold); color: #16120b; border-color: var(--gold); }
+
+    /* Map Viewer */
+    .map-layout { display: grid; grid-template-columns: 260px 1fr; gap: 16px; }
+    @media (max-width: 880px) { .map-layout { grid-template-columns: 1fr; } }
+    .sidebar-list { display: flex; flex-direction: column; gap: 8px; max-height: 700px; overflow-y: auto; }
+    .sidebar-item {
+      padding: 11px 13px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.12s;
+    }
+    .sidebar-item.active { border-color: var(--gold); background: var(--bg-elev); }
+    .stage-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
     .map-viewport {
       position: relative;
       width: 100%;
-      height: 520px;
+      height: 540px;
       overflow: hidden;
-      background: #0a0c10;
+      background: #090b10;
       border: 1px solid var(--border);
       border-radius: 10px;
       cursor: grab;
@@ -251,42 +375,59 @@
     }
     .map-tactics {
       margin-top: 12px;
-      padding: 12px;
+      padding: 14px;
       background: var(--bg-elev);
-      border-radius: 8px;
-      font-size: 0.9rem;
-      line-height: 1.6;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      line-height: 1.75;
       white-space: pre-wrap;
     }
 
     /* Relation Graph */
-    .rel-layout {
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 16px;
-    }
-    @media (max-width: 860px) { .rel-layout { grid-template-columns: 1fr; } }
-    svg.rel-svg {
+    .rel-layout { display: grid; grid-template-columns: 290px 1fr; gap: 16px; }
+    @media (max-width: 900px) { .rel-layout { grid-template-columns: 1fr; } }
+    .rel-canvas-wrap {
+      position: relative;
       width: 100%;
-      height: 460px;
-      background: #0b0e14;
+      height: 520px;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #141926 0%, #090b10 100%);
       border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: grab;
+      touch-action: none;
+    }
+    .rel-canvas-wrap:active { cursor: grabbing; }
+    svg.rel-svg { width: 100%; height: 100%; display: block; }
+    .rel-edge { stroke: #485470; stroke-width: 2.2; cursor: pointer; transition: all 0.15s; }
+    .rel-edge.hi { stroke: var(--gold); stroke-width: 3.6; }
+    .edge-label-bg { fill: rgba(14, 17, 26, 0.9); stroke: #3a455e; stroke-width: 1; rx: 8; }
+    .edge-label-bg.hi { stroke: var(--gold); fill: rgba(38, 30, 18, 0.95); }
+    .edge-label-txt { fill: #d6d0c4; font-size: 11px; text-anchor: middle; pointer-events: none; }
+    .rel-node { cursor: pointer; }
+    .rel-node-ring { fill: #171c28; stroke-width: 3; transition: all 0.15s; }
+    .rel-node-ring.survivor { stroke: var(--gold); }
+    .rel-node-ring.hunter { stroke: var(--crimson); }
+    .rel-node.hi .rel-node-ring { stroke-width: 4.5; filter: drop-shadow(0 0 10px rgba(217,180,108,0.85)); }
+    .rel-node-name { fill: var(--text); font-size: 12.5px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+
+    .rel-event-card {
+      margin-top: 12px;
+      padding: 15px 16px;
+      background: var(--bg-elev);
+      border: 1px solid var(--gold-dim);
       border-radius: 10px;
     }
-    .rel-edge { stroke: #4b5670; stroke-width: 2; transition: all 0.15s; }
-    .rel-edge.hi { stroke: var(--gold); stroke-width: 3.5; }
-    .rel-node circle { fill: #252c3f; stroke: var(--gold-dim); stroke-width: 2; cursor: pointer; }
-    .rel-node.hi circle { fill: #4a3a1e; stroke: var(--gold); stroke-width: 3; }
-    .rel-node text { fill: var(--text); font-size: 12px; pointer-events: none; text-anchor: middle; }
-    .edge-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
-    .edge-item { padding: 8px 10px; background: var(--bg-elev); border-radius: 8px; font-size: 0.88rem; }
-    .edge-item.hi { border: 1px solid var(--gold); }
+
+    /* Structured Extra Page Cards */
+    .field-row { margin-top: 7px; font-size: 0.87rem; line-height: 1.65; }
+    .field-label { color: var(--gold); font-weight: 700; margin-right: 4px; }
 
     footer {
       text-align: center;
       color: var(--muted);
       font-size: 0.8rem;
-      padding: 20px;
+      padding: 22px;
       border-top: 1px solid var(--border);
     }
   </style>
@@ -299,7 +440,7 @@
         <small id="statsLabel">載入中...</small>
       </div>
       <div class="search-wrap">
-        <input id="globalSearch" type="search" placeholder="搜尋角色、外號（猴頭／路易）、地圖、天賦、辭章..." />
+        <input id="globalSearch" type="search" placeholder="搜尋角色、外號（猴頭／路易）、地圖、天賦、異象、辭章..." />
       </div>
     </div>
   </header>
@@ -327,11 +468,11 @@
     <!-- Tab 2: Interactive Maps -->
     <section id="panel-map" class="panel">
       <div class="map-layout">
-        <div class="map-sidebar" id="mapList"></div>
-        <div class="map-stage-wrap">
-          <div class="map-toolbar">
+        <div class="sidebar-list" id="mapList"></div>
+        <div class="stage-wrap">
+          <div class="toolbar">
             <div>
-              <strong id="mapTitle" style="color:var(--gold);font-size:1.05rem;">請選擇地圖</strong>
+              <strong id="mapTitle" style="color:var(--gold);font-size:1.08rem;">請選擇地圖</strong>
               <span id="mapCat" class="badge" style="margin-left:8px;"></span>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;">
@@ -352,48 +493,43 @@
       </div>
     </section>
 
-    <!-- Tab 3: Relations -->
+    <!-- Tab 3: Interactive Relation Graph -->
     <section id="panel-rel" class="panel">
       <div class="rel-layout">
-        <div class="map-sidebar" id="relGroupList"></div>
-        <div class="map-stage-wrap">
-          <div class="detail-header">
-            <strong id="relTitle" style="color:var(--gold);font-size:1.05rem;">莊園實驗分組</strong>
-            <small style="color:var(--muted);">點擊節點可高亮該角色關聯</small>
+        <div class="sidebar-list" id="relGroupList"></div>
+        <div class="stage-wrap">
+          <div class="toolbar">
+            <div>
+              <strong id="relTitle" style="color:var(--gold);font-size:1.08rem;">莊園實驗分組</strong>
+              <small style="color:var(--muted);margin-left:8px;">點擊頭像或連線檢視關聯事件｜支援滾輪縮放與拖曳</small>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn" id="relZoomIn">＋</button>
+              <button class="btn" id="relZoomOut">－</button>
+              <button class="btn" id="relZoomReset">⟲ 重設</button>
+            </div>
           </div>
-          <p id="relSummary" style="margin-top:0;color:#d6d0c4;font-size:0.9rem;"></p>
-          <svg id="relSvg" class="rel-svg" viewBox="0 0 640 460"></svg>
-          <div id="relEdgeList" class="edge-list"></div>
+          <p id="relSummary" style="margin:0 0 12px;color:#d6d0c4;font-size:0.9rem;line-height:1.65;"></p>
+          <div class="rel-canvas-wrap" id="relCanvasWrap">
+            <svg id="relSvg" class="rel-svg" viewBox="0 0 760 520"></svg>
+          </div>
+          <div id="relEventCard" class="rel-event-card"></div>
         </div>
       </div>
     </section>
 
-    <!-- Tab 4: Talents & Extra Page Notes -->
+    <!-- Tab 4: Talents & Extra Page Notes (Card-based, zero text walls!) -->
     <section id="panel-talent" class="panel">
-      <div class="detail-box">
-        <div class="detail-header">
-          <strong style="color:var(--gold);">⚡ 120 點主流天賦配點速查</strong>
-        </div>
-        <div id="metaBuildsGrid" class="grid"></div>
+      <div class="pill-row" id="subTalentTabs">
+        <button class="pill active" data-st="talents">⚡ 120 點天賦與配點</button>
+        <button class="pill" data-st="ep_anomalies">👹 加頁手記：異象圖鑑</button>
+        <button class="pill" data-st="ep_chapters">💎 加頁手記：辭章與價值</button>
+        <button class="pill" data-st="ep_roles">🛡️ 加頁手記：職業與輔助</button>
+        <button class="pill" data-st="ep_items">🎒 加頁手記：道具與武器</button>
+        <button class="pill" data-st="ep_narratives">📜 加頁手記：敘事手法與總覽</button>
       </div>
-      <div class="detail-box">
-        <div class="detail-header">
-          <strong style="color:var(--gold);">📖 2026 新玩法：加頁手記（第五摸金）</strong>
-        </div>
-        <div id="extraPageDetail" style="display:none;margin-bottom:12px;" class="detail-body"></div>
-        <div id="extraPageGrid" class="grid"></div>
-      </div>
-      <div class="detail-box">
-        <div class="detail-header">
-          <strong style="color:var(--gold);">🌿 全人格脈絡節點（120 點天賦樹）</strong>
-          <div style="display:flex;gap:6px;">
-            <button class="pill active" data-tf="all">全部</button>
-            <button class="pill" data-tf="求生者">求生者</button>
-            <button class="pill" data-tf="監管者">監管者</button>
-          </div>
-        </div>
-        <div id="talentGrid" class="grid"></div>
-      </div>
+      <div id="subTalentFilterBar" class="pill-row"></div>
+      <div id="subTalentContent"></div>
     </section>
   </main>
 
@@ -402,7 +538,7 @@
   </footer>
 
   <script>
-    let ATLAS = { entries: [], maps: [], talents: [], meta_builds: [], relations: [] };
+    let ATLAS = { entries: [], maps: [], talents: [], meta_builds: [], relations: [], extra_page_cards: {} };
     let state = {
       tab: 'char',
       charFaction: 'all',
@@ -412,13 +548,35 @@
       mapLayer: 'layout',
       relGroup: '',
       relNode: '',
-      talentFaction: 'all',
+      subTab: 'talents',
+      subFilter: 'all',
       search: ''
     };
     let zoom = 1, panX = 0, panY = 0, dragging = false, dragStartX = 0, dragStartY = 0;
+    let relZoom = 1, relPanX = 0, relPanY = 0, relDrag = false, relDragX = 0, relDragY = 0;
 
     function esc(s) {
       return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function highlightNumbers(raw) {
+      const safe = esc(raw);
+      return safe.replace(/(\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?\s*(?:%|秒|米|倍|點|層|次|分鐘))/g, '<span class="num-hi">$1</span>');
+    }
+
+    function getAvatarForEntry(e) {
+      if (e && e.avatar_rel) return e.avatar_rel;
+      if (e && e.faction === '監管者') return 'assets/characters/default_hunter.svg';
+      return 'assets/characters/default_survivor.svg';
+    }
+
+    function findEntryByCharName(name) {
+      const clean = String(name || '').split('（')[0].trim();
+      return ATLAS.entries.find(e => {
+        if (!['求生者', '監管者'].includes(e.faction)) return false;
+        const base = e.name_tw.split('（')[0].trim();
+        return base === clean || base.includes(clean) || clean.includes(base);
+      });
     }
 
     function updateUrl() {
@@ -448,10 +606,16 @@
       const grid = document.getElementById('charGrid');
       grid.innerHTML = list.map(e => {
         const cls = e.faction === '監管者' ? 'hunter' : (e.faction === '求生者' ? 'survivor' : '');
-        return `<div class="card" onclick="selectChar('${esc(e.entry_key)}')">
-          <div class="card-title">${esc(e.name_tw)}</div>
-          <div><span class="badge ${cls}">${esc(e.faction || '條目')}</span>${e.item_name ? `<span class="badge">${esc(e.item_name.slice(0,18))}</span>` : ''}</div>
-          <div class="card-sub">${esc((e.aliases || '').split(',').slice(0,5).join('、'))}</div>
+        const av = getAvatarForEntry(e);
+        const fb = e.faction === '監管者' ? 'assets/characters/default_hunter.svg' : 'assets/characters/default_survivor.svg';
+        const tags = (e.aliases || '').split(',').filter(Boolean).slice(0, 4).map(t => `<span class="badge">${esc(t)}</span>`).join('');
+        return `<div class="char-card" onclick="selectChar('${esc(e.entry_key)}')">
+          <img class="avatar ${cls}" src="${esc(av)}" onerror="this.src='${fb}'" loading="lazy" alt="${esc(e.name_tw)}" />
+          <div style="min-width:0;flex:1;">
+            <div class="card-title">${esc(e.name_tw)}</div>
+            <div><span class="badge ${cls}">${esc(e.faction || '規則')}</span>${e.item_name ? `<span class="badge">${esc(e.item_name.slice(0,14))}</span>` : ''}</div>
+            <div style="margin-top:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">${tags}</div>
+          </div>
         </div>`;
       }).join('') || '<div style="color:var(--muted);">查無符合的角色</div>';
     }
@@ -464,43 +628,87 @@
       updateUrl();
       const box = document.getElementById('charDetail');
       box.style.display = 'block';
+      const cls = e.faction === '監管者' ? 'hunter' : 'survivor';
+      const av = getAvatarForEntry(e);
+      const fb = e.faction === '監管者' ? 'assets/characters/default_hunter.svg' : 'assets/characters/default_survivor.svg';
       const baseName = e.name_tw.split('（')[0].trim();
       const relGroups = ATLAS.relations.filter(g => (g.members || []).some(m => m.includes(baseName) || baseName.includes(m)));
-      const content = state.charMode === 'lore'
-        ? (e.lore_text || '（此條目尚無詳細背景故事或推演紀錄）')
-        : (e.summary || '（無技能摘要）');
+
+      let bodyHtml = '';
+      if (state.charMode === 'lore') {
+        const ls = e.lore_structured || {};
+        if (ls.story || (ls.deductions && ls.deductions.length) || ls.rumor) {
+          if (ls.story) {
+            bodyHtml += `<div class="story-card"><div style="color:var(--gold);font-weight:700;margin-bottom:8px;">📜 角色背景傳記</div>${esc(ls.story)}</div>`;
+          }
+          if (ls.rumor) {
+            bodyHtml += `<div class="card" style="margin-bottom:14px;"><span class="field-label">💬 莊園傳聞：</span>${esc(ls.rumor)}</div>`;
+          }
+          if (ls.deductions && ls.deductions.length) {
+            bodyHtml += `<div style="color:var(--gold);font-weight:700;margin-bottom:8px;">🕰️ 推演節點時間軸（共 ${ls.deductions.length} 節點）</div><div class="timeline">` +
+              ls.deductions.map(d => `<div class="tl-item"><span class="tl-dot"></span><div style="color:var(--gold);font-weight:700;margin-bottom:4px;">推演 ${d.index}・${esc(d.title)}</div><div>${esc(d.text)}</div></div>`).join('') +
+              `</div>`;
+          } else {
+            bodyHtml += `<div class="card" style="color:var(--muted);">（此角色於遊戲內目前無收錄一般推演節點）</div>`;
+          }
+          if (ls.letters && ls.letters.length) {
+            bodyHtml += `<div style="color:var(--gold);font-weight:700;margin:14px 0 8px;">✉️ 紀念日／角色日信件</div>` +
+              ls.letters.map((lt, idx) => `<details class="letter-card"><summary>第 ${idx + 1} 封紀念日信件（點擊展開羊皮紙信箋）</summary><p>${esc(lt)}</p></details>`).join('');
+          }
+        } else {
+          bodyHtml = `<div class="story-card">${esc(e.lore_text || '（此條目尚無詳細背景故事或推演紀錄）')}</div>`;
+        }
+      } else {
+        const cards = e.skills_cards || [];
+        if (cards.length) {
+          bodyHtml = `<div class="skill-cards-grid">` + cards.map(c => `
+            <div class="skill-card">
+              <div class="skill-card-head">
+                <strong>${esc(c.name)}</strong>
+                <span class="badge">${esc(c.section)}</span>
+              </div>
+              <div>${highlightNumbers(c.text)}</div>
+            </div>
+          `).join('') + `</div>`;
+        } else {
+          bodyHtml = `<div class="skill-card" style="white-space:pre-wrap;">${highlightNumbers(e.summary || '')}</div>`;
+        }
+      }
+
       box.innerHTML = `
-        <div class="detail-header">
-          <div>
-            <strong style="color:var(--gold);font-size:1.15rem;">${esc(e.name_tw)}</strong>
-            <span class="badge">${esc(e.faction)}</span>
-            ${e.item_name ? `<span class="badge">手持物：${esc(e.item_name)}</span>` : ''}
+        <div class="detail-hero">
+          <div class="detail-hero-left">
+            <img class="avatar-lg ${cls}" src="${esc(av)}" onerror="this.src='${fb}'" alt="${esc(e.name_tw)}" />
+            <div>
+              <div style="font-size:1.25rem;font-weight:800;color:var(--gold);">${esc(e.name_tw)}</div>
+              <div style="margin-top:4px;">
+                <span class="badge ${cls}">${esc(e.faction)}</span>
+                ${e.item_name ? `<span class="badge">手持物／代表：${esc(e.item_name)}</span>` : ''}
+              </div>
+              <div style="font-size:0.83rem;color:var(--muted);margin-top:4px;">外號：${esc(e.aliases)}</div>
+            </div>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <button class="btn ${state.charMode==='skills'?'active':''}" onclick="selectChar('${esc(entryKey)}','skills')">⚔️ 技能數值</button>
-            <button class="btn ${state.charMode==='lore'?'active':''}" onclick="selectChar('${esc(entryKey)}','lore')">📖 背景與推演</button>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn ${state.charMode==='skills'?'active':''}" onclick="selectChar('${esc(entryKey)}','skills')">⚔️ 技能與數值</button>
+            <button class="btn ${state.charMode==='lore'?'active':''}" onclick="selectChar('${esc(entryKey)}','lore')">📖 推演與背景</button>
             ${relGroups.length ? `<button class="btn" onclick="jumpToRel('${esc(relGroups[0].group_key)}','${esc(baseName)}')">🕸️ ${esc(relGroups[0].group_name.split('（')[0])}</button>` : ''}
             <button class="btn" onclick="document.getElementById('charDetail').style.display='none'">✕ 關閉</button>
           </div>
         </div>
-        <div style="font-size:0.84rem;color:var(--muted);margin-bottom:8px;">外號／別名：${esc(e.aliases)}</div>
-        <div class="detail-body">${esc(content)}</div>
+        ${bodyHtml}
       `;
       box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    function applyTransform() {
-      const img = document.getElementById('mapImg');
-      img.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
-    }
+    // --- Interactive Maps ---
+    function applyTransform() { document.getElementById('mapImg').style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`; }
     function resetZoom() { zoom = 1; panX = 0; panY = 0; applyTransform(); }
 
     function renderMaps() {
       const q = state.search.trim().toLowerCase();
       const list = ATLAS.maps.filter(m => !q || (m.name_tw + ' ' + m.aliases + ' ' + m.category).toLowerCase().includes(q));
-      const el = document.getElementById('mapList');
-      el.innerHTML = list.map(m => `
-        <div class="map-item ${m.map_key === state.mapId ? 'active' : ''}" onclick="selectMap('${esc(m.map_key)}')">
+      document.getElementById('mapList').innerHTML = list.map(m => `
+        <div class="sidebar-item ${m.map_key === state.mapId ? 'active' : ''}" onclick="selectMap('${esc(m.map_key)}')">
           <div style="font-weight:700;">${esc(m.name_tw)}</div>
           <div style="font-size:0.78rem;color:var(--muted);">${esc(m.category)}</div>
         </div>
@@ -514,9 +722,7 @@
       state.mapId = mapKey;
       if (layer) state.mapLayer = layer;
       updateUrl();
-      document.querySelectorAll('#mapList .map-item').forEach(el => {
-        el.classList.toggle('active', el.getAttribute('onclick').includes(`'${mapKey}'`));
-      });
+      document.querySelectorAll('#mapList .sidebar-item').forEach(el => el.classList.toggle('active', el.getAttribute('onclick').includes(`'${mapKey}'`)));
       document.getElementById('mapTitle').textContent = m.name_tw;
       document.getElementById('mapCat').textContent = m.category;
       document.getElementById('mapTactics').textContent = m.summary;
@@ -528,7 +734,6 @@
       const fb = document.getElementById('mapFallback');
       resetZoom();
       if (chosenUrl) {
-        // 優先使用相對路徑（同站 GitHub Pages 載入最快），回退完整 URL
         const relPath = chosenUrl.includes('/assets/maps/') ? ('assets/maps/' + chosenUrl.split('/assets/maps/')[1]) : chosenUrl;
         img.src = relPath;
         img.style.display = 'block';
@@ -539,12 +744,18 @@
       }
     }
 
+    // --- Interactive Character Relation Graph with Real Avatars & Edge Labels ---
+    function applyRelTransform() {
+      const g = document.getElementById('relViewportGroup');
+      if (g) g.setAttribute('transform', `translate(${relPanX}, ${relPanY}) scale(${relZoom})`);
+    }
+    function resetRelZoom() { relZoom = 1; relPanX = 0; relPanY = 0; applyRelTransform(); }
+
     function renderRelations() {
-      const el = document.getElementById('relGroupList');
-      el.innerHTML = ATLAS.relations.map(g => `
-        <div class="map-item ${g.group_key === state.relGroup ? 'active' : ''}" onclick="selectRelGroup('${esc(g.group_key)}')">
-          <div style="font-weight:700;">${esc(g.group_name)}</div>
-          <div style="font-size:0.78rem;color:var(--muted);">${esc((g.members || []).join('、'))}</div>
+      document.getElementById('relGroupList').innerHTML = ATLAS.relations.map(g => `
+        <div class="sidebar-item ${g.group_key === state.relGroup ? 'active' : ''}" onclick="selectRelGroup('${esc(g.group_key)}')">
+          <div style="font-weight:700;color:var(--gold);">${esc(g.group_name)}</div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:3px;">${esc((g.members || []).join('、'))}</div>
         </div>
       `).join('');
       if (!state.relGroup && ATLAS.relations.length) selectRelGroup(ATLAS.relations[0].group_key);
@@ -556,136 +767,219 @@
       state.relGroup = groupKey;
       state.relNode = focusNode || '';
       updateUrl();
-      document.querySelectorAll('#relGroupList .map-item').forEach(el => {
-        el.classList.toggle('active', el.getAttribute('onclick').includes(`'${groupKey}'`));
-      });
+      document.querySelectorAll('#relGroupList .sidebar-item').forEach(el => el.classList.toggle('active', el.getAttribute('onclick').includes(`'${groupKey}'`)));
       document.getElementById('relTitle').textContent = g.group_name;
       document.getElementById('relSummary').textContent = g.summary;
 
-      const members = Array.from(new Set([
-        ...(g.members || []),
-        ...(g.edges || []).flatMap(e => [e.from, e.to])
-      ]));
-      const cx = 320, cy = 230, r = Math.min(165, 95 + members.length * 10);
+      const members = Array.from(new Set([...(g.members || []), ...(g.edges || []).flatMap(e => [e.from, e.to])]));
+      const cx = 380, cy = 260;
+      const rx = Math.min(260, 145 + members.length * 16);
+      const ry = Math.min(185, 110 + members.length * 11);
       const pos = {};
       members.forEach((m, i) => {
         const ang = (Math.PI * 2 * i) / Math.max(1, members.length) - Math.PI / 2;
-        pos[m] = { x: cx + r * Math.cos(ang), y: cy + r * Math.sin(ang) };
+        pos[m] = { x: cx + rx * Math.cos(ang), y: cy + ry * Math.sin(ang) };
       });
 
-      const edgesHtml = (g.edges || []).map(e => {
+      const defs = members.map((m, i) => {
+        const p = pos[m];
+        return `<clipPath id="clip_node_${i}"><circle cx="${p.x}" cy="${p.y}" r="28"/></clipPath>`;
+      }).join('');
+
+      const edgesHtml = (g.edges || []).map((e, idx) => {
         const p1 = pos[e.from], p2 = pos[e.to];
         if (!p1 || !p2) return '';
         const hi = state.relNode && (e.from === state.relNode || e.to === state.relNode);
-        return `<line class="rel-edge ${hi ? 'hi' : ''}" x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" />`;
+        const mx = (p1.x + p2.x) / 2;
+        const my = (p1.y + p2.y) / 2 + (idx % 2 === 0 ? -10 : 12);
+        const shortRel = e.relation.split('（')[0].slice(0, 9);
+        const boxW = Math.max(54, shortRel.length * 12 + 14);
+        return `
+          <line class="rel-edge ${hi ? 'hi' : ''}" x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" onclick="selectRelGroup('${esc(groupKey)}','${esc(e.from)}')" />
+          <rect class="edge-label-bg ${hi ? 'hi' : ''}" x="${mx - boxW/2}" y="${my - 10}" width="${boxW}" height="20" />
+          <text class="edge-label-txt" x="${mx}" y="${my + 4}">${esc(shortRel)}</text>
+        `;
       }).join('');
 
-      const nodesHtml = members.map(m => {
+      const nodesHtml = members.map((m, i) => {
         const p = pos[m];
+        const entry = findEntryByCharName(m);
+        const cls = entry && entry.faction === '監管者' ? 'hunter' : 'survivor';
+        const av = getAvatarForEntry(entry);
         const hi = state.relNode === m || (g.edges || []).some(e => state.relNode && ((e.from === state.relNode && e.to === m) || (e.to === state.relNode && e.from === m)));
         return `<g class="rel-node ${hi ? 'hi' : ''}" onclick="selectRelGroup('${esc(groupKey)}','${esc(m)}')">
-          <circle cx="${p.x}" cy="${p.y}" r="32"></circle>
-          <text x="${p.x}" y="${p.y + 4}">${esc(m.slice(0,6))}</text>
+          <circle class="rel-node-ring ${cls}" cx="${p.x}" cy="${p.y}" r="${hi ? 32 : 29}"></circle>
+          <image href="${esc(av)}" x="${p.x - 28}" y="${p.y - 28}" width="56" height="56" clip-path="url(#clip_node_${i})" preserveAspectRatio="xMidYMid slice" />
+          <rect x="${p.x - 36}" y="${p.y + 32}" width="72" height="20" rx="6" fill="rgba(14,16,23,0.88)" />
+          <text class="rel-node-name" x="${p.x}" y="${p.y + 46}">${esc(m.slice(0, 6))}</text>
         </g>`;
       }).join('');
 
-      document.getElementById('relSvg').innerHTML = edgesHtml + nodesHtml;
-      document.getElementById('relEdgeList').innerHTML = (g.edges || []).map(e => {
-        const hi = state.relNode && (e.from === state.relNode || e.to === state.relNode);
-        return `<div class="edge-item ${hi ? 'hi' : ''}"><strong>${esc(e.from)}</strong> ↔ <strong>${esc(e.to)}</strong>：${esc(e.relation)}</div>`;
-      }).join('');
+      document.getElementById('relSvg').innerHTML = `<defs>${defs}</defs><g id="relViewportGroup">${edgesHtml}${nodesHtml}</g>`;
+      applyRelTransform();
+
+      // Event & Relationship Summary Card
+      const card = document.getElementById('relEventCard');
+      const focusEntry = state.relNode ? findEntryByCharName(state.relNode) : null;
+      const relatedEdges = state.relNode
+        ? (g.edges || []).filter(e => e.from === state.relNode || e.to === state.relNode)
+        : (g.edges || []);
+      card.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <strong style="color:var(--gold);">${state.relNode ? `🔎 焦點角色：${esc(state.relNode)}` : '📌 本實驗組人物關聯一覽'}</strong>
+          ${focusEntry ? `<button class="btn active" onclick="switchTab('char');selectChar('${esc(focusEntry.entry_key)}','lore')">前往 ${esc(focusEntry.name_tw.split('（')[0])} 詳情 →</button>` : ''}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          ${relatedEdges.map(e => `<div style="font-size:0.9rem;">• <strong>${esc(e.from)}</strong> ↔ <strong>${esc(e.to)}</strong>：<span style="color:var(--gold);">${esc(e.relation)}</span></div>`).join('') || '<div style="color:var(--muted);">點擊圖中任一角色頭像查看詳細關聯</div>'}
+        </div>
+      `;
     }
 
     function jumpToRel(groupKey, charName) {
       switchTab('rel');
+      resetRelZoom();
       selectRelGroup(groupKey, charName);
     }
 
-    function renderTalentsAndExtra() {
-      document.getElementById('metaBuildsGrid').innerHTML = (ATLAS.meta_builds || []).map(b => `
-        <div class="card" style="cursor:default;">
-          <div class="card-title">${esc(b.name)}</div>
-          <div><span class="badge ${b.faction==='監管者'?'hunter':'survivor'}">${esc(b.faction)}</span></div>
-          <div class="card-sub" style="color:var(--gold);margin-top:6px;">${esc(b.nodes)}</div>
-          <div class="card-sub">${esc(b.desc)}</div>
-        </div>
-      `).join('');
-
-      const epEntries = ATLAS.entries.filter(e => e.entry_key.startsWith('mode_extra_page_'));
-      document.getElementById('extraPageGrid').innerHTML = epEntries.map(e => `
-        <div class="card" onclick="showExtraPage('${esc(e.entry_key)}')">
-          <div class="card-title">${esc(e.name_tw)}</div>
-          <div class="card-sub">${esc((e.item_name || '').slice(0,40))}</div>
-        </div>
-      `).join('');
-
+    // --- Tab 4: Card-based Talents & Extra Page Notes ---
+    function renderSubTalentTab() {
+      const st = state.subTab;
       const q = state.search.trim().toLowerCase();
-      const tList = (ATLAS.talents || []).filter(t => {
-        if (state.talentFaction !== 'all' && t.faction !== state.talentFaction) return false;
-        if (!q) return true;
-        return (t.name_tw + ' ' + t.effect).toLowerCase().includes(q);
-      });
-      document.getElementById('talentGrid').innerHTML = tList.map(t => `
-        <div class="card" style="cursor:default;">
-          <div class="card-title">${esc(t.name_tw)}</div>
-          <div><span class="badge ${t.faction==='監管者'?'hunter':'survivor'}">${esc(t.faction)}</span><span class="badge">前置 ${esc(t.prereq_points)} 點</span></div>
-          <div class="card-sub">${esc(t.effect)}</div>
-        </div>
-      `).join('') || '<div style="color:var(--muted);">查無符合的天賦節點</div>';
+      const fbar = document.getElementById('subTalentFilterBar');
+      const content = document.getElementById('subTalentContent');
+      const ep = ATLAS.extra_page_cards || {};
+
+      if (st === 'talents') {
+        fbar.innerHTML = ['all', '求生者', '監管者'].map(v => `<button class="pill ${state.subFilter===v?'active':''}" onclick="setSubFilter('${v}')">${v==='all'?'全部天賦':v}</button>`).join('');
+        const builds = (ATLAS.meta_builds || []).filter(b => state.subFilter === 'all' || b.faction === state.subFilter);
+        const nodes = (ATLAS.talents || []).filter(t => {
+          if (state.subFilter !== 'all' && t.faction !== state.subFilter) return false;
+          return !q || (t.name_tw + ' ' + t.effect).toLowerCase().includes(q);
+        });
+        content.innerHTML = `
+          <h3 style="color:var(--gold);margin:0 0 12px;">🔥 主流 120 點天賦配點方案</h3>
+          <div class="grid-wide" style="margin-bottom:24px;">${builds.map(b => `
+            <div class="card">
+              <div class="card-title">${esc(b.name)}</div>
+              <span class="badge ${b.faction==='監管者'?'hunter':'survivor'}">${esc(b.faction)}</span>
+              <div class="field-row" style="color:var(--gold);font-weight:700;">${esc(b.nodes)}</div>
+              <div class="card-sub" style="margin-top:6px;">${highlightNumbers(b.desc)}</div>
+            </div>`).join('')}</div>
+          <h3 style="color:var(--gold);margin:0 0 12px;">🌿 全人格脈絡節點（共 ${nodes.length} 項）</h3>
+          <div class="grid-wide">${nodes.map(t => `
+            <div class="card">
+              <div class="card-title">${esc(t.name_tw)}</div>
+              <div><span class="badge ${t.faction==='監管者'?'hunter':'survivor'}">${esc(t.faction)}</span><span class="badge">前置 ${esc(t.prereq_points)} 點</span></div>
+              <div class="card-sub" style="margin-top:8px;">${highlightNumbers(t.effect)}</div>
+            </div>`).join('')}</div>`;
+      } else if (st === 'ep_anomalies') {
+        fbar.innerHTML = ['all', '5', '4', '3', '1-2'].map(v => `<button class="pill ${state.subFilter===v?'active':''}" onclick="setSubFilter('${v}')">${v==='all'?'全部難度':'難度 '+v}</button>`).join('');
+        const list = (ep.anomalies || []).filter(a => {
+          if (state.subFilter === '1-2' && !['1','2'].includes(a.difficulty)) return false;
+          if (!['all','1-2'].includes(state.subFilter) && a.difficulty !== state.subFilter) return false;
+          return !q || (a.name + ' ' + a.desc + ' ' + a.counter + ' ' + a.map).toLowerCase().includes(q);
+        });
+        content.innerHTML = `<div class="grid-wide">${list.map(a => {
+          const dCls = a.difficulty >= '5' ? 'd5' : (a.difficulty === '4' ? 'd4' : (a.difficulty === '3' ? 'd3' : 'd1'));
+          return `<div class="card">
+            <div class="card-title">${esc(a.name)}</div>
+            <div><span class="badge ${dCls}">難度 ${esc(a.difficulty)}</span><span class="badge">${esc(a.map)}</span></div>
+            <div class="field-row"><span class="field-label">說明：</span>${highlightNumbers(a.desc)}</div>
+            ${a.counter ? `<div class="field-row"><span class="field-label">應對：</span>${highlightNumbers(a.counter)}</div>` : ''}
+            ${a.mechanic ? `<div class="field-row"><span class="field-label">機制：</span>${highlightNumbers(a.mechanic)}</div>` : ''}
+          </div>`;
+        }).join('')}</div>`;
+      } else if (st === 'ep_chapters') {
+        fbar.innerHTML = ['all', '虛妄傑作', '稀世', '奇珍', '獨特'].map(v => `<button class="pill ${state.subFilter===v?'active':''}" onclick="setSubFilter('${v}')">${v==='all'?'全部品質':v}</button>`).join('');
+        const list = (ep.chapters || []).filter(c => {
+          if (state.subFilter !== 'all' && !c.quality.includes(state.subFilter)) return false;
+          return !q || (c.name + ' ' + c.quality + ' ' + c.map + ' ' + c.effect).toLowerCase().includes(q);
+        });
+        content.innerHTML = `<div class="grid">${list.map(c => {
+          const qCls = c.quality.includes('虛妄') ? 'q-mythic' : (c.quality.includes('稀世') ? 'q-gold' : (c.quality.includes('奇珍') ? 'q-purple' : 'q-blue'));
+          return `<div class="card">
+            <div class="card-title">${esc(c.name)}</div>
+            <div><span class="badge ${qCls}">${esc(c.quality)}</span><span class="badge">價值 ${esc(c.value)}</span><span class="badge">重 ${esc(c.weight)}</span></div>
+            <div class="card-sub" style="margin-top:6px;">📍 ${esc(c.map)}</div>
+            ${c.effect ? `<div class="field-row">${esc(c.effect)}</div>` : ''}
+          </div>`;
+        }).join('')}</div>`;
+      } else if (st === 'ep_roles') {
+        fbar.innerHTML = ['all', '職業', '輔助技能'].map(v => `<button class="pill ${state.subFilter===v?'active':''}" onclick="setSubFilter('${v}')">${v==='all'?'全部':v}</button>`).join('');
+        const list = (ep.roles || []).filter(r => (state.subFilter === 'all' || r.group === state.subFilter) && (!q || (r.title + ' ' + r.details).toLowerCase().includes(q)));
+        content.innerHTML = `<div class="grid-wide">${list.map(r => `
+          <div class="card">
+            <div class="card-title">${esc(r.title)}</div>
+            <span class="badge">${esc(r.group)}</span>
+            <div class="card-sub" style="margin-top:8px;">${highlightNumbers(r.details)}</div>
+          </div>`).join('')}</div>`;
+      } else if (st === 'ep_items') {
+        fbar.innerHTML = '';
+        const list = (ep.items || []).filter(i => !q || (i.name + ' ' + i.meta + ' ' + i.desc).toLowerCase().includes(q));
+        content.innerHTML = `<div class="grid-wide">${list.map(i => `
+          <div class="card">
+            <div class="card-title">${esc(i.name)}</div>
+            <span class="badge">${esc(i.meta)}</span>
+            <div class="card-sub" style="margin-top:8px;">${highlightNumbers(i.desc)}</div>
+          </div>`).join('')}</div>`;
+      } else {
+        fbar.innerHTML = '';
+        const ov = ATLAS.entries.find(e => e.entry_key === 'mode_extra_page_overview');
+        const narrs = (ep.narratives || []).filter(n => !q || (n.name + ' ' + n.desc).toLowerCase().includes(q));
+        content.innerHTML = `
+          ${ov ? `<div class="story-card"><div style="color:var(--gold);font-weight:700;margin-bottom:8px;">📖 加頁手記（第五摸金）模式總覽與規則</div>${highlightNumbers(ov.summary)}</div>` : ''}
+          <h3 style="color:var(--gold);margin:0 0 12px;">🎭 敘事手法與探索地圖（共 ${narrs.length} 項）</h3>
+          <div class="grid-wide">${narrs.map(n => `
+            <div class="card">
+              <div class="card-title">${esc(n.name)}</div>
+              <div class="card-sub">${highlightNumbers(n.desc)}</div>
+            </div>`).join('')}</div>`;
+      }
     }
 
-    function showExtraPage(key) {
-      const e = ATLAS.entries.find(x => x.entry_key === key);
-      if (!e) return;
-      const box = document.getElementById('extraPageDetail');
-      box.style.display = 'block';
-      box.innerHTML = `<strong style="color:var(--gold);">${esc(e.name_tw)}</strong>\n${esc(e.summary)}`;
-    }
+    function setSubFilter(val) { state.subFilter = val; renderSubTalentTab(); }
 
     async function init() {
-      // Tab listeners
       document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
       document.querySelectorAll('#charFilters .pill').forEach(p => p.addEventListener('click', () => {
         state.charFaction = p.dataset.faction;
         document.querySelectorAll('#charFilters .pill').forEach(x => x.classList.toggle('active', x === p));
         renderChars();
       }));
-      document.querySelectorAll('[data-tf]').forEach(p => p.addEventListener('click', () => {
-        state.talentFaction = p.dataset.tf;
-        document.querySelectorAll('[data-tf]').forEach(x => x.classList.toggle('active', x === p));
-        renderTalentsAndExtra();
+      document.querySelectorAll('#subTalentTabs .pill').forEach(p => p.addEventListener('click', () => {
+        state.subTab = p.dataset.st;
+        state.subFilter = 'all';
+        document.querySelectorAll('#subTalentTabs .pill').forEach(x => x.classList.toggle('active', x === p));
+        renderSubTalentTab();
       }));
       document.querySelectorAll('[data-layer]').forEach(b => b.addEventListener('click', () => selectMap(state.mapId, b.dataset.layer)));
-      document.getElementById('zoomInBtn').addEventListener('click', () => { zoom = Math.min(4, zoom + 0.3); applyTransform(); });
+      document.getElementById('zoomInBtn').addEventListener('click', () => { zoom = Math.min(4.5, zoom + 0.3); applyTransform(); });
       document.getElementById('zoomOutBtn').addEventListener('click', () => { zoom = Math.max(0.6, zoom - 0.3); applyTransform(); });
       document.getElementById('zoomResetBtn').addEventListener('click', resetZoom);
 
-      // Mouse wheel & drag pan on map viewport
+      document.getElementById('relZoomIn').addEventListener('click', () => { relZoom = Math.min(2.5, relZoom + 0.2); applyRelTransform(); });
+      document.getElementById('relZoomOut').addEventListener('click', () => { relZoom = Math.max(0.6, relZoom - 0.2); applyRelTransform(); });
+      document.getElementById('relZoomReset').addEventListener('click', resetRelZoom);
+
+      // Map pan & zoom
       const vp = document.getElementById('mapViewport');
-      vp.addEventListener('wheel', e => {
-        e.preventDefault();
-        zoom = Math.max(0.6, Math.min(4.5, zoom + (e.deltaY < 0 ? 0.18 : -0.18)));
-        applyTransform();
-      }, { passive: false });
-      vp.addEventListener('pointerdown', e => {
-        dragging = true;
-        dragStartX = e.clientX - panX;
-        dragStartY = e.clientY - panY;
-        vp.setPointerCapture(e.pointerId);
-      });
-      vp.addEventListener('pointermove', e => {
-        if (!dragging) return;
-        panX = e.clientX - dragStartX;
-        panY = e.clientY - dragStartY;
-        applyTransform();
-      });
+      vp.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(0.6, Math.min(4.5, zoom + (e.deltaY < 0 ? 0.18 : -0.18))); applyTransform(); }, { passive: false });
+      vp.addEventListener('pointerdown', e => { dragging = true; dragStartX = e.clientX - panX; dragStartY = e.clientY - panY; vp.setPointerCapture(e.pointerId); });
+      vp.addEventListener('pointermove', e => { if (!dragging) return; panX = e.clientX - dragStartX; panY = e.clientY - dragStartY; applyTransform(); });
       vp.addEventListener('pointerup', () => { dragging = false; });
+
+      // Relation graph pan & zoom
+      const rvp = document.getElementById('relCanvasWrap');
+      rvp.addEventListener('wheel', e => { e.preventDefault(); relZoom = Math.max(0.6, Math.min(2.5, relZoom + (e.deltaY < 0 ? 0.12 : -0.12))); applyRelTransform(); }, { passive: false });
+      rvp.addEventListener('pointerdown', e => { if (e.target.closest('.rel-node')) return; relDrag = true; relDragX = e.clientX - relPanX; relDragY = e.clientY - relPanY; rvp.setPointerCapture(e.pointerId); });
+      rvp.addEventListener('pointermove', e => { if (!relDrag) return; relPanX = e.clientX - relDragX; relPanY = e.clientY - relDragY; applyRelTransform(); });
+      rvp.addEventListener('pointerup', () => { relDrag = false; });
 
       document.getElementById('globalSearch').addEventListener('input', e => {
         state.search = e.target.value;
         renderChars();
         renderMaps();
-        renderTalentsAndExtra();
+        renderSubTalentTab();
       });
 
       try {
@@ -697,15 +991,14 @@
       }
 
       document.getElementById('statsLabel').textContent =
-        `條目 ${ATLAS.entries.length}｜地圖 ${ATLAS.maps.length}｜天賦 ${ATLAS.talents.length}｜實驗組 ${ATLAS.relations.length}`;
+        `角色與條目 ${ATLAS.entries.length}｜頭像 ${ATLAS.stats.avatars || 0}｜地圖 ${ATLAS.maps.length}｜天賦 ${ATLAS.talents.length}｜實驗組 ${ATLAS.relations.length}`;
       document.getElementById('genTime').textContent = ATLAS.generated_at || '-';
 
       renderChars();
       renderMaps();
       renderRelations();
-      renderTalentsAndExtra();
+      renderSubTalentTab();
 
-      // URL deep-link restoration
       const params = new URLSearchParams(location.search);
       const tab = params.get('tab');
       const id = params.get('id');
@@ -715,7 +1008,6 @@
         const hit = ATLAS.entries.find(e => e.entry_key === id || e.name_tw.includes(id));
         if (hit) selectChar(hit.entry_key);
       } else if (tab === 'rel' && id) selectRelGroup(id);
-      else if (tab === 'talent' && id && id.startsWith('mode_extra_page_')) showExtraPage(id);
     }
 
     init();
